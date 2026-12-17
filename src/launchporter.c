@@ -401,8 +401,10 @@ int main(int argc, char **argv)
 
     if (!any_caller && getuid() != 0 && getuid() != caller)
         refuse("uid %u may not start this entry (see !caller)", (unsigned)getuid());
-    if (getuid() == 0 && also != 0)
-        refuse("root will not run a program that uid %u can change (!owner)", (unsigned)also);
+    /* Otherwise the program's owner could run code as the user who starts it. */
+    if (also != 0 && getuid() != also)
+        refuse("uid %u will not run a program that uid %u can change (!owner)",
+               (unsigned)getuid(), (unsigned)also);
     check_program(args[0], also, resolved);
     /* The caller must not choose the folder: some programs load code from it. */
     if (chdir(cwd ? cwd : "/") != 0)

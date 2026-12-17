@@ -108,6 +108,8 @@ cp /bin/echo "$T/prog/mine"
 printf '%s/prog/mine\n' "$T" | centry notroot
 expect program-needs-owner-line 78 "owned by uid $me, not root" "$L" notroot
 mkdir "$T/open"; cp /bin/echo "$T/open/p"; chmod 777 "$T/open"
+printf '!caller any\n!owner %s\n/bin/echo\nno\n' "$((me+1))" | entry otherowner
+expect owner-is-another-user 78 "uid $me will not run a program that uid $((me+1)) can change" "$L" otherowner
 printf '!owner %s\n%s/open/p\n' "$me" "$T" | centry open
 expect world-writable-folder 78 'world writable' "$L" open
 mkdir "$T/aclprog"; cp /bin/echo "$T/aclprog/p"; chmod +a "everyone allow add_file" "$T/aclprog"

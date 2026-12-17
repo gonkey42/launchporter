@@ -50,7 +50,7 @@ The build turns on Apple's [hardened runtime](https://developer.apple.com/docume
 | 27.2.1 | Apple silicon | The same binary kept its grant through the update from 26.6.2. It runs user agents and root daemons daily |
 | 27.3 | Apple silicon | This version: the test script, and the grant test below with a real grant, as a root daemon |
 
-This version has stricter checks than the one in daily use. It passed the grant test, but it has not run real jobs for long yet. The script can build for Intel Macs, but the result has never been run there. Nothing is known about other macOS versions.
+This version has stricter checks than the one in daily use. It passed the grant test. After that I added one more check, on who may start an `!owner` entry. It has not run real jobs for long yet. The script can build for Intel Macs, but the result has never been run there. Nothing is known about other macOS versions.
 
 ## Chosen folders instead of the whole disk
 
@@ -137,7 +137,7 @@ The first line that is neither a comment nor a `!` line is the program, as a ful
 | `!env NAME=value` | A variable for the program. Repeat it for more. | No variables at all, not even `PATH` |
 | `!cwd /folder` | The working folder | `/` |
 | `!caller 501` | This user may start the entry, besides root. `any` allows everybody. | Only root |
-| `!owner 501` | Files on the program's path may belong to this user. Root will not run such an entry. | Only root |
+| `!owner 501` | Files on the program's path may belong to this user. Only this user can start such an entry, not even root. | Only root |
 
 Install it so that only root can change it:
 
