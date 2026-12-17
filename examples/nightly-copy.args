@@ -1,0 +1,9 @@
+# A root job: copy a folder to an external drive.
+# No "!caller" line, so only root can start it. No "!owner" line, so every
+# folder and file on the program's path must belong to root.
+!env PATH=/usr/bin:/bin
+!env LANG=C
+/usr/bin/rsync
+-a
+/Users/Shared/Example Folder/
+/Volumes/ExampleDrive/Example Folder/

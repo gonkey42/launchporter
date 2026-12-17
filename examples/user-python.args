@@ -1,0 +1,13 @@
+# A user's job with a Homebrew Python. 501 is the first user on most Macs,
+# "id -u" prints yours.
+#
+# Think before you use this one. "!owner 501" means that everything running as
+# user 501 can swap the program and so use the disk access of the launcher.
+!caller 501
+!owner 501
+!env PATH=/usr/bin:/bin
+!env HOME=/Users/example
+!cwd /Users/example
+/opt/homebrew/bin/python3
+-I
+/Users/example/bin/report.py

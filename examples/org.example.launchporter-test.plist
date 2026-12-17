@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>org.example.launchporter-test</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/libexec/launchporter</string>
+		<string>grant-test</string>
+	</array>
+	<!-- No schedule. Start it by hand with launchctl kickstart. -->
+	<!-- Keep log files on the internal drive. launchd opens them itself, and the grant does not cover that. -->
+	<key>StandardOutPath</key>
+	<string>/dev/null</string>
+	<key>StandardErrorPath</key>
+	<string>/var/log/launchporter-test.log</string>
+</dict>
+</plist>

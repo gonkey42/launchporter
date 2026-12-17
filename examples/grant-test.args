@@ -1,0 +1,5 @@
+# Proves that the Full Disk Access grant works. macOS protects this file, and
+# cat can only read it when the launcher has the grant. Used by the plist
+# org.example.launchporter-test.plist, which throws the output away.
+/bin/cat
+/Library/Preferences/com.apple.TimeMachine.plist

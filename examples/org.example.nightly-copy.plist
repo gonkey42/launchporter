@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>org.example.nightly-copy</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/libexec/launchporter</string>
+		<string>nightly-copy</string>
+	</array>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>3</integer>
+		<key>Minute</key>
+		<integer>15</integer>
+	</dict>
+	<!-- Keep log files on the internal drive. launchd opens them itself, and the grant does not cover that. -->
+	<key>StandardOutPath</key>
+	<string>/var/log/nightly-copy.log</string>
+	<key>StandardErrorPath</key>
+	<string>/var/log/nightly-copy.log</string>
+</dict>
+</plist>
